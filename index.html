@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisasterAware - Stay Informed, Stay Safe</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="flex-col min-h-screen"> <!-- -->
+        <header class="bg-primary text-primary-foreground">
+            <div class="container">
+                <h1>DisasterAware</h1>
+                <nav>
+                    <ul>
+                        <li><a href="#weather">Weather</a></li>
+                        <li><a href="#alerts">Alerts</a></li>
+                        <li><a href="#emergency">Emergency</a></li>
+                        <li><a href="#preparedness">Preparedness</a></li>
+                        <li><a href="#location-sharing">Location</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="flex-grow container">
+            <section class="hero text-center mb-12">
+                <h2 class="animate-fade-in">Stay Informed, Stay Safe</h2>
+                <p class="animate-fade-in">Get real-time updates on natural disasters and learn how to prepare for emergencies.</p>
+            </section>
+
+            <section id="weather" class="mb-12 animate-slide-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Current Weather</h1>
+                        <p>Stay updated with local weather conditions</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="flex justify-around items-center">
+                            <div class="flex items-center">
+                                <i data-lucide="thermometer"></i>
+                                <span id="temperature">Loading...</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="wind"></i>
+                                <span id="wind-speed">Loading...</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="droplets"></i>
+                                <span id="humidity">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="alerts" class="mb-12 animate-slide-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Alerts and Notifications</h1>
+                        <p>Important updates and warnings</p>
+                    </div>
+                    <div class="card-content">
+                        <div id="alerts-container"></div>
+                        <button id="enable-notifications" class="btn btn-primary">
+                            <i data-lucide="bell"></i>
+                            Enable Notifications
+                        </button>
+                    </div>
+                    <div id="email-section" class="hidden">
+                        <input type="email" id="email-input" placeholder="Enter your email...." class="enable" required>
+                        <button id="submit-email" class="btn btn-primary">Submit</button>
+                    </div>
+                    
+                    
+                </div>
+            </section>
+
+            <section id="emergency" class="mb-12 animate-slide-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Emergency Contacts</h1>
+                        <p>Quick access to emergency services</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <a href="tel:100">
+                                <button class="btn btn-police">
+                                    <i data-lucide="phone"></i>
+                                    Call Police
+                                </button>
+                            </a>
+
+                            <a href="tel:102">
+                                <button class="btn btn-tertiary">
+                                    <i data-lucide="phone"></i>
+                                    Ambulance
+                                </button>
+                            </a>
+
+                            <a href="tel:101">
+                                <button class="btn btn-secondary">
+                                    <i data-lucide="phone"></i>
+                                    Call Fire Brigade
+                                </button>
+                            </a>
+
+                            
+                            <a href="tel:1091">
+                                <button class="btn btn-women">
+                                    <i data-lucide="phone"></i>
+                                    Call Women’s Helpline
+                                </button>
+                            </a>
+
+                            <a href="tel:108">
+                                <button class="btn btn-destructive">
+                                    <i data-lucide="phone"></i>
+                                    Call Disaster Management
+                                </button>
+                            </a>
+
+                            <a href="tel:1930">
+                                <button class="btn btn-primary">
+                                    <i data-lucide="phone"></i>
+                                    Call Cyber Crime Reporting
+                                </button>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="preparedness" class="mb-12 animate-slide-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Disaster Preparedness</h1>
+                        <p>Essential items and information</p>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>Create an emergency kit</li>
+                            <li>Know your evacuation routes</li>
+                            <li>Develop a family communication plan</li>
+                            <li>Stay informed about local emergency plans</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <a href="Preparedness.pdf" id="preparedness-guide" class="text-primary">Download Preparedness Guide</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="location-sharing" class="mb-12 animate-slide-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Share Your Location</h1>
+                        <p>Let your family know you're safe</p>
+                    </div>
+                    <div class="card-content" style="justify-items: center;">
+                        <div class="flex space-x-2">
+                            <input type="text" id="location-input" placeholder="Its Mumbai">
+                            <button id="share-location-btn" class="btn btn-primary">
+                                <i data-lucide="share-2"></i>
+                                Share Location
+                            </button>
+                        </div>
+                        <br>
+                        <div id="map" class="mt-4" style="height: 200px;">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233147.554843657!2d72.71637348622278!3d19.08217751281334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e1!3m2!1sen!2sin!4v1736078879855!5m2!1sen!2sin" width="350" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                    <div class="card-footer" style="justify-items: center;">
+                        <div id="sharing-status" class="flex items-center text-green-500" >
+                            <i data-lucide="map-pin"></i>
+                            <span>Your location is being shared</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources" class="mb-12 animate-slide-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Additional Resources</h1>
+                        <p>Helpful links and information</p>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li><a href="https://www.ready.gov/" target="_blank" class="text-primary">FEMA: Ready.gov</a></li>
+                            <li><a href="https://www.weather.gov/" target="_blank" class="text-primary">National Weather Service</a></li>
+                            <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies.html?srsltid=AfmBOorpbZDezLT0FVUCxTt42vGj8nON48c2-df01hnu1-o6pBodL9Ap" target="_blank" class="text-primary">Red Cross Disaster Preparedness</a></li>
+                            <li><a href="https://mumbaisuburban.gov.in/disaster-management/" target="_blank" class="text-primary">Local Emergency Management Office</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="feature-card-container">
+                    <!-- Volunteer Sign-Up Portal -->
+                    <div class="feature-card feature-volunteer">
+                      <h2>Volunteer Sign-Up</h2>
+                      <p>Join our disaster relief team and contribute to making a positive impact in your community. Your help can save lives and support those affected by natural disasters!</p>
+                      <ul>
+                        <li>Flexible volunteer opportunities</li>
+                        <li>Training and support provided</li>
+                        <li>Opportunities to make a real difference</li>
+                      </ul>
+                      <button class="feature-btn">Sign Up to Volunteer</button>
+                    </div>
+                  
+                    <!-- Donation Portal -->
+                    <div class="feature-card feature-donation">
+                      <h2>Donation Portal</h2>
+                      <p>Your generosity can help provide vital relief to disaster-stricken communities. Donate to trusted organizations and help us deliver life-saving support to those in need.</p>
+                      <ul>
+                        <li>Support food, shelter, and medical aid</li>
+                        <li>Contribute to rebuilding efforts</li>
+                        <li>Donate securely via our portal</li>
+                      </ul>
+                      <a href="upi://pay?pa=7710876602@ybl&pn=Adarsh+Pal&cu=INR&tn=Payment+for+services" target="_blank">
+                        Pay Now
+                    </a>
+                    
+                        
+                    
+                      <!-- <button class="feature-btn">Donate Now</button> -->
+                    </div>
+                  </div>
+                  
+            </section>
+            <br>
+
+            <section class="mb-12 animate-slide-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>upcoming Features </h1>
+                        <p>In future we are going to add this things</p>
+                    </div>
+                    <div class="card-content">
+                        <div>Disaster Risk Zones</div>
+                        <div>Weather Forecast</div>
+                        <div>AI Chatbot Assistance</div>
+                        <div>Share Stories</div>
+                        <div>Video Tutorials</div>
+                        <div>Offline Mode</div>
+                        <div>Push Notifications</div>
+                        <div>Customizable Emergency Kit Checklist</div>
+                        <div>Real-Time Notifications via SMS or Email</div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-muted">
+            <div class="container text-center">
+                <p>&copy; 2023 DisasterAware. All rights reserved.</p>
+                <nav>
+                    <ul>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="/terms">Terms of Service</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
