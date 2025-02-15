@@ -37,7 +37,7 @@
    ```
 2. Navigate to the project directory:
    ```bash
-   cd DisasterAware
+   cd Disaster_awareness
    ```
 3. Open `index.html` in a web browser.
 
