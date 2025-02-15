@@ -33,7 +33,7 @@
 ## Installation 🚀
 1. Clone the repository:
    ```bash
-  git clone https://github.com/pal-adarsh/Disaster_awareness.git
+   git clone https://github.com/pal-adarsh/Disaster_awareness.git
    ```
 2. Navigate to the project directory:
    ```bash
@@ -91,4 +91,3 @@ Have questions or suggestions?
 ---
 
 **Stay Safe, Stay Prepared!** 🌪️🚒
-```
