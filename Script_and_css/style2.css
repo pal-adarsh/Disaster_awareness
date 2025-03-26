@@ -30,3 +30,26 @@ button {
 button:hover {
     background-color: #45a049;
 }
+
+/* weather css */
+
+
+.weather-info {
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.icon {
+    width: 80px;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+
+.icon:hover {
+    transform: rotate(10deg) scale(1.1);
+}
+
+#city-name {
+    font-size: 22px;
+    font-weight: bold;
+}

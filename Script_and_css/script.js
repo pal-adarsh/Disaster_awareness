@@ -1,20 +1,48 @@
+// weather api and other stuff
+
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize Lucide icons
     lucide.createIcons();
 
+    // function updateWeather() {
+    //     const apiKey = "3bda9fb4f7d808a621c9495a097d8379"; // Replace with your OpenWeatherMap API key
+    //     const city = "Mumbai"; // Change this to your preferred city
+    //     const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+
+    //     fetch(apiUrl)
+    //         .then(response => response.json())
+    //         .then(data => {
+    //             document.getElementById('city-name').textContent = `📍 ${data.name}`;
+    //             document.getElementById('temperature').textContent = `${data.main.temp}°C`;
+    //             document.getElementById('wind-speed').textContent = `${data.wind.speed} km/h`;
+    //             document.getElementById('humidity').textContent = `${data.main.humidity}%`;
+
+    //             // Update weather icon
+    //             const iconCode = data.weather[0].icon;
+    //             document.getElementById('weather-icon').src = `http://openweathermap.org/img/wn/${iconCode}@2x.png`;
+    //         })
+    //         .catch(error => {
+    //             console.error("Error fetching weather data:", error);
+    //             document.getElementById('city-name').textContent = "⚠️ Unable to load weather!";
+    //         });
+    // }
+
+    // updateWeather();
+    // setInterval(updateWeather, 60000); // Update every 60 seconds
+
     // Simulated weather data (replace with real API in production)
-    function updateWeather() {
-        const temperature = Math.round(Math.random() * 30 + 10);
-        const windSpeed = Math.round(Math.random() * 20 + 5);
-        const humidity = Math.round(Math.random() * 60 + 30);
+    // function updateWeather() {
+    //     const temperature = Math.round(Math.random() * 30 + 10);
+    //     const windSpeed = Math.round(Math.random() * 20 + 5);
+    //     const humidity = Math.round(Math.random() * 60 + 30);
 
-        document.getElementById('temperature').textContent = `${temperature}°C`;
-        document.getElementById('wind-spee').textContent = `${windSpeed} km/h`;
-        document.getElementById('humidity').textContent = `${humidity}%`;
-    }
+    //     document.getElementById('temperature').textContent = `${temperature}°C`;
+    //     document.getElementById('wind-spee').textContent = `${windSpeed} km/h`;
+    //     document.getElementById('humidity').textContent = `${humidity}%`;
+    // }
 
-    updateWeather();
-    setInterval(updateWeather, 60000); // Update every minute
+    // updateWeather();
+    // setInterval(updateWeather, 60000); // Update every minute
 
     // Simulated alerts (replace with real data in production)
     const alerts = [

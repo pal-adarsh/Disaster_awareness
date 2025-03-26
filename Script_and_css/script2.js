@@ -1,4 +1,4 @@
-
+// Getting live location of user and showing it on google map
         function getLocation() {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(showPosition, showError, {

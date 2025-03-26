@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DisasterAware - Stay Informed, Stay Safe</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="Script_and_css/styles.css">
+    <link rel="stylesheet" href="Script_and_css/style2.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-    <link rel="stylesheet" href="style2.css">
 </head>
 <body>
     <div class="flex-col min-h-screen"> <!-- -->
@@ -34,7 +34,7 @@
                 <p class="animate-fade-in">Get real-time updates on natural disasters and learn how to prepare for emergencies.</p>
             </section>
 
-            <section id="weather" class="mb-12 animate-slide-in">
+            <!-- <section id="weather" class="mb-12 animate-slide-in">
                 <div class="card">
                     <div class="card-header">
                         <h1>Current Weather</h1>
@@ -56,6 +56,17 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </section> -->
+            <!-- Weather Section -->
+            <section class="mb-12 animate-slide-in">
+                <div class="weather-container card">
+                    <h2>Live Weather</h2>
+                    <p><strong>Location:</strong> <span id="location">Detecting...</span></p>
+                    <img id="weather-icon" src="" alt="Weather Icon">
+                    <p><strong>Temperature:</strong> <span id="temperature">--°C</span></p>
+                    <p><strong>Wind Speed:</strong> <span id="wind-speed">-- km/h</span></p>
+                    <p><strong>Humidity:</strong> <span id="humidity">--%</span></p>
                 </div>
             </section>
 
@@ -234,13 +245,12 @@
                         <li>Contribute to rebuilding efforts</li>
                         <li>Donate securely via our portal</li>
                       </ul>
-                      <a href="upi://pay?pa=7710876602@ybl&pn=Adarsh+Pal&cu=INR&tn=Payment+for+services" target="_blank">
+
+                      <!-- <a href="upi://pay?pa=7710876602@ybl&pn=Adarsh+Pal&cu=INR&tn=Payment+for+services" target="_blank">
                         Pay Now
-                    </a>
-                    
-                        
-                    
-                      <!-- <button class="feature-btn">Donate Now</button> -->
+                      </a> -->
+                
+                      <a href="Features/paymentgateway.html"><button class="feature-btn">Donate Now</button></a>
                     </div>
                   </div>
                   
@@ -255,7 +265,6 @@
                     </div>
                     <div class="card-content">
                         <div>Disaster Risk Zones</div>
-                        <div>Weather Forecast</div>
                         <div>AI Chatbot Assistance</div>
                         <div>Share Stories</div>
                         <div>Video Tutorials</div>
@@ -284,8 +293,9 @@
         </footer>
     </div>
 
-    <script src="script.js"></script>
-    <script src="script2.js"></script>
+    <script src="Script_and_css/script.js"></script>
+    <script src="Script_and_css/script2.js"></script>
+    <script src="Script_and_css/script3.js"></script>
 
     <!-- Replace YOUR_API_KEY with your actual Google Maps API key -->
     <script async defer
