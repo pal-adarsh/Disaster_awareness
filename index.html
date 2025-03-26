@@ -8,6 +8,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="style2.css">
 </head>
 <body>
     <div class="flex-col min-h-screen"> <!-- -->
@@ -162,7 +163,8 @@
                         <h1>Share Your Location</h1>
                         <p>Let your family know you're safe</p>
                     </div>
-                    <div class="card-content" style="justify-items: center;">
+
+                    <!-- <div class="card-content" style="justify-items: center;">
                         <div class="flex space-x-2">
                             <input type="text" id="location-input" placeholder="Its Mumbai">
                             <button id="share-location-btn" class="btn btn-primary">
@@ -174,12 +176,20 @@
                         <div id="map" class="mt-4" style="height: 200px;">
                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233147.554843657!2d72.71637348622278!3d19.08217751281334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e1!3m2!1sen!2sin!4v1736078879855!5m2!1sen!2sin" width="350" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
-                    </div>
-                    <div class="card-footer" style="justify-items: center;">
+                    </div> -->
+
+                    <!-- <div class="card-footer" style="justify-items: center;">
                         <div id="sharing-status" class="flex items-center text-green-500" >
                             <i data-lucide="map-pin"></i>
                             <span>Your location is being shared</span>
                         </div>
+                    </div> -->
+
+                    <div>
+                        <h2>Get My Location</h2>
+                        <button onclick="getLocation()">Get My Current Location</button>
+                        <div id="location-info"></div>
+                        <div id="map"></div>
                     </div>
                 </div>
             </section>
@@ -275,5 +285,12 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="script2.js"></script>
+
+    <!-- Replace YOUR_API_KEY with your actual Google Maps API key -->
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDVqecZCOKRgX_WbfwRu04FxR9QTZX-Xgg">
+    </script>
+
 </body>
 </html>
