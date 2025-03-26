@@ -4,31 +4,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UPI Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            background-color: #f9f9f9;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            animation: fadeIn 1.5s ease-in-out;
         }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         .payment-container {
-            text-align: center;
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
             padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            transition: transform 0.3s ease-in-out;
         }
+
+        
+
         .payment-container h1 {
             font-size: 24px;
-            margin-bottom: 20px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 10px;
         }
-        .payment-container img {
-            width: 250px;
-            height: 250px;
+
+        .payment-container p {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .qr-code {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+        }
+
+        
+
+        .pay-button {
+            display: inline-block;
             margin-top: 20px;
+            padding: 10px 20px;
+            background: white;
+            color: #5a67d8;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .pay-button:hover {
+            background: #5a67d8;
+            color: white;
         }
     </style>
 </head>
@@ -36,8 +83,12 @@
     <div class="payment-container">
         <h1>Make a Payment</h1>
         <p>Scan the QR code below to pay:</p>
-        <!-- Replace 'your-qr-code.png' with the actual path to your QR code image -->
-        <img src="QRCode.png" alt="Scan to Pay">
+        <img src="Pay_by_QR.jpg" alt="Scan to Pay" class="qr-code">
+        <br>
+        <a href="upi://pay?pa=7710876602@ybl&pn=YourName&cu=INR" class="pay-button">
+            Pay via UPI: 7710876602@ybl
+        </a>
+        
     </div>
 </body>
 </html>
