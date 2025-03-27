@@ -9,10 +9,13 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
 </head>
 <body>
-    <div class="flex-col min-h-screen"> <!-- -->
-        <header class="bg-primary text-primary-foreground">
+    <div class="flex-col min-h-screen" >
+        <header class="bg-primary text-primary-foreground" data-aos="fade-up">
             <div class="container">
                 <h1>DisasterAware</h1>
                 <nav>
@@ -59,7 +62,7 @@
                 </div>
             </section> -->
             <!-- Weather Section -->
-            <section class="mb-12 animate-slide-in">
+            <section class="mb-12 animate-slide-in" data-aos="fade-up">
                 <div class="weather-container card">
                     <h2>Live Weather</h2>
                     <p><strong>Location:</strong> <span id="location">Detecting...</span></p>
@@ -70,29 +73,59 @@
                 </div>
             </section>
 
-            <section id="alerts" class="mb-12 animate-slide-in">
+
+            <!-- Alerts and notifications -->
+            <section id="alerts">
                 <div class="card">
                     <div class="card-header">
-                        <h1>Alerts and Notifications</h1>
-                        <p>Important updates and warnings</p>
+                        <h1>Critical Alerts</h1>
+                        <a href="#" class="view-all">View All ➡️</a>
                     </div>
+            
                     <div class="card-content">
-                        <div id="alerts-container"></div>
-                        <button id="enable-notifications" class="btn btn-primary">
-                            <i data-lucide="bell"></i>
-                            Enable Notifications
-                        </button>
+                        <!-- Alert 1 -->
+                        <div class="alert alert-danger">
+                            <span class="icon">⚠️</span>
+                            <div>
+                                <p class="alert-title">Flash Flood Warning</p>
+                                <p>Heavy rainfall causing rapid flooding in low-lying areas. Seek higher ground immediately.</p>
+                            </div>
+                        </div>
+            
+                        <!-- Alert 2 -->
+                        <div class="alert alert-danger">
+                            <span class="icon">⚠️</span>
+                            <div>
+                                <p class="alert-title">Family Trapped</p>
+                                <p>Family of 4 trapped on roof near River Road and 5th Street. Need boat rescue.</p>
+                            </div>
+                        </div>
+            
+                        <!-- Alert 3 -->
+                        <div class="alert alert-warning">
+                            <span class="icon">⚠️</span>
+                            <div>
+                                <p class="alert-title">Flash Flood Warning</p>
+                                <p>Heavy rainfall expected to continue for next 12 hours. Potential for flash flooding in low-lying areas.</p>
+                            </div>
+                        </div>
                     </div>
+            
+                    <div class="actions">
+                        <button id="enable-notifications" class="btn">Enable Notifications</button>
+                    </div>
+            
                     <div id="email-section" class="hidden">
-                        <input type="email" id="email-input" placeholder="Enter your email...." class="enable" required>
-                        <button id="submit-email" class="btn btn-primary">Submit</button>
+                        <input type="email" id="email-input" placeholder="Enter your email..." required>
+                        <button id="submit-email" class="btn">Submit</button>
                     </div>
-                    
-                    
+                    <br>
                 </div>
             </section>
-
-            <section id="emergency" class="mb-12 animate-slide-in">
+            <br><br>
+            
+            <!-- Emergency contact -->
+            <section id="emergency" class="mb-12 animate-slide-in" data-aos="fade-up">
                 <div class="card">
                     <div class="card-header">
                         <h1>Emergency Contacts</h1>
@@ -142,13 +175,13 @@
                                     Call Cyber Crime Reporting
                                 </button>
                             </a>
-
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section id="preparedness" class="mb-12 animate-slide-in">
+            <!-- Disaster Preparedness -->
+            <section id="preparedness" class="mb-12 animate-slide-in" data-aos="fade-up">
                 <div class="card">
                     <div class="card-header">
                         <h1>Disaster Preparedness</h1>
@@ -168,44 +201,35 @@
                 </div>
             </section>
 
-            <section id="location-sharing" class="mb-12 animate-slide-in">
+            <!-- Location Sharing -->
+            <section id="location-sharing" class="mb-12 animate-slide-in" data-aos="fade-up">
                 <div class="card">
                     <div class="card-header">
                         <h1>Share Your Location</h1>
                         <p>Let your family know you're safe</p>
                     </div>
-
-                    <!-- <div class="card-content" style="justify-items: center;">
-                        <div class="flex space-x-2">
-                            <input type="text" id="location-input" placeholder="Its Mumbai">
-                            <button id="share-location-btn" class="btn btn-primary">
-                                <i data-lucide="share-2"></i>
-                                Share Location
-                            </button>
-                        </div>
-                        <br>
-                        <div id="map" class="mt-4" style="height: 200px;">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233147.554843657!2d72.71637348622278!3d19.08217751281334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e1!3m2!1sen!2sin!4v1736078879855!5m2!1sen!2sin" width="350" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                    </div> -->
-
-                    <!-- <div class="card-footer" style="justify-items: center;">
-                        <div id="sharing-status" class="flex items-center text-green-500" >
-                            <i data-lucide="map-pin"></i>
-                            <span>Your location is being shared</span>
-                        </div>
-                    </div> -->
-
                     <div>
-                        <h2>Get My Location</h2>
+                        <!-- <h2>Get My Location</h2> -->
                         <button onclick="getLocation()">Get My Current Location</button>
                         <div id="location-info"></div>
                         <div id="map"></div>
+                        <div id="share-section" style="display: none;">
+                            <h3>Share Location</h3>
+                            <input type="text" id="share-link" readonly style="width: 100%;" />
+                            <br><br>
+                            <button onclick="copyLink()">Copy Link</button>
+                            <button onclick="shareOnWhatsApp()">Share on WhatsApp</button>
+                            <button onclick="shareOnEmail()">Share via Email</button>
+                            <br>
+                        </div>
+                        <br>
                     </div>
                 </div>
             </section>
+            
 
-            <section id="resources" class="mb-12 animate-slide-in">
+            <!-- Additional Resources -->
+            <section id="resources" class="mb-12 animate-slide-in" data-aos="fade-up">
                 <div class="card">
                     <div class="card-header">
                         <h1>Additional Resources</h1>
@@ -222,7 +246,8 @@
                 </div>
             </section>
 
-            <section>
+            <!-- Volunteer and Donation -->
+            <section data-aos="fade-up">
                 <div class="feature-card-container">
                     <!-- Volunteer Sign-Up Portal -->
                     <div class="feature-card feature-volunteer">
@@ -253,11 +278,12 @@
                       <a href="Features/paymentgateway.html"><button class="feature-btn">Donate Now</button></a>
                     </div>
                   </div>
-                  
             </section>
             <br>
 
-            <section class="mb-12 animate-slide-in">
+            <!-- Upcoming Features -->
+
+            <section class="mb-12 animate-slide-in" data-aos="fade-up">
                 <div class="card">
                     <div class="card-header">
                         <h1>upcoming Features </h1>
@@ -278,7 +304,8 @@
             </section>
         </main>
 
-        <footer class="bg-muted">
+        <!-- Footer -->
+        <footer class="bg-muted" data-aos="fade-up">
             <div class="container text-center">
                 <p>&copy; 2023 DisasterAware. All rights reserved.</p>
                 <nav>
@@ -300,6 +327,16 @@
     <!-- Replace YOUR_API_KEY with your actual Google Maps API key -->
     <script async defer
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDVqecZCOKRgX_WbfwRu04FxR9QTZX-Xgg">
+    </script>
+
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,  // Animation duration in ms
+            easing: 'ease-in-out',  // Smooth transition
+            once: true  // Animation runs once
+        });
     </script>
 
 </body>
