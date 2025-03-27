@@ -13,9 +13,18 @@
 html {
     scroll-behavior: smooth;
   }
+
+.mainin{
+    background-color: #1c2833;
+    padding: 2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
   
 
 body {
+
     font-family: Arial, sans-serif;
     line-height: 1.5;
     color: #333;
@@ -97,6 +106,7 @@ main {
 }
 
 .card {
+    width: 100%;
     text-align: center;
     background-color: #fff;
     border-radius: 0.5rem;
@@ -424,3 +434,7 @@ body {
   .location-wala{
     justify-items: center;
   } */
+
+  .top{
+    color: white;
+  }

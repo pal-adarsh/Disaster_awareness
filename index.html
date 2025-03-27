@@ -14,7 +14,7 @@
     
 </head>
 <body>
-    <div class="flex-col min-h-screen" >
+    <div class="flex-col min-h-screen mainin" >
         <header class="bg-primary text-primary-foreground" data-aos="fade-up">
             <div class="container">
                 <h1>DisasterAware</h1>
@@ -32,7 +32,7 @@
         </header>
 
         <main class="flex-grow container">
-            <section class="hero text-center mb-12">
+            <section class="hero text-center mb-12 top">
                 <h2 class="animate-fade-in">Stay Informed, Stay Safe</h2>
                 <p class="animate-fade-in">Get real-time updates on natural disasters and learn how to prepare for emergencies.</p>
             </section>
@@ -116,9 +116,12 @@
                     </div>
             
                     <div id="email-section" class="hidden">
+                        <label for="email-input">Email:</label>
                         <input type="email" id="email-input" placeholder="Enter your email..." required>
                         <button id="submit-email" class="btn">Submit</button>
+                        <p id="error-message" style="color: red; display: none;">Please enter a valid email.</p>
                     </div>
+                    
                     <br>
                 </div>
             </section>
@@ -180,26 +183,6 @@
                 </div>
             </section>
 
-            <!-- Disaster Preparedness -->
-            <section id="preparedness" class="mb-12 animate-slide-in" data-aos="fade-up">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Disaster Preparedness</h1>
-                        <p>Essential items and information</p>
-                    </div>
-                    <div class="card-content">
-                        <ul>
-                            <li>Create an emergency kit</li>
-                            <li>Know your evacuation routes</li>
-                            <li>Develop a family communication plan</li>
-                            <li>Stay informed about local emergency plans</li>
-                        </ul>
-                    </div>
-                    <div class="card-footer">
-                        <a href="Preparedness.pdf" id="preparedness-guide" class="text-primary">Download Preparedness Guide</a>
-                    </div>
-                </div>
-            </section>
 
             <!-- Location Sharing -->
             <section id="location-sharing" class="mb-12 animate-slide-in" data-aos="fade-up">
@@ -223,25 +206,6 @@
                             <br>
                         </div>
                         <br>
-                    </div>
-                </div>
-            </section>
-            
-
-            <!-- Additional Resources -->
-            <section id="resources" class="mb-12 animate-slide-in" data-aos="fade-up">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Additional Resources</h1>
-                        <p>Helpful links and information</p>
-                    </div>
-                    <div class="card-content">
-                        <ul>
-                            <li><a href="https://www.ready.gov/" target="_blank" class="text-primary">FEMA: Ready.gov</a></li>
-                            <li><a href="https://www.weather.gov/" target="_blank" class="text-primary">National Weather Service</a></li>
-                            <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies.html?srsltid=AfmBOorpbZDezLT0FVUCxTt42vGj8nON48c2-df01hnu1-o6pBodL9Ap" target="_blank" class="text-primary">Red Cross Disaster Preparedness</a></li>
-                            <li><a href="https://mumbaisuburban.gov.in/disaster-management/" target="_blank" class="text-primary">Local Emergency Management Office</a></li>
-                        </ul>
                     </div>
                 </div>
             </section>
@@ -281,8 +245,46 @@
             </section>
             <br>
 
-            <!-- Upcoming Features -->
+            <!-- Disaster Preparedness -->
+            <section id="preparedness" class="mb-12 animate-slide-in" data-aos="fade-up">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Disaster Preparedness</h1>
+                        <p>Essential items and information</p>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>Create an emergency kit</li>
+                            <li>Know your evacuation routes</li>
+                            <li>Develop a family communication plan</li>
+                            <li>Stay informed about local emergency plans</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <a href="Preparedness.pdf" id="preparedness-guide" class="text-primary">Download Preparedness Guide</a>
+                    </div>
+                </div>
+            </section>
 
+             <!-- Additional Resources -->
+             <section id="resources" class="mb-12 animate-slide-in" data-aos="fade-up">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Additional Resources</h1>
+                        <p>Helpful links and information</p>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li><a href="https://www.ready.gov/" target="_blank" class="text-primary">FEMA: Ready.gov</a></li>
+                            <li><a href="https://www.weather.gov/" target="_blank" class="text-primary">National Weather Service</a></li>
+                            <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies.html?srsltid=AfmBOorpbZDezLT0FVUCxTt42vGj8nON48c2-df01hnu1-o6pBodL9Ap" target="_blank" class="text-primary">Red Cross Disaster Preparedness</a></li>
+                            <li><a href="https://mumbaisuburban.gov.in/disaster-management/" target="_blank" class="text-primary">Local Emergency Management Office</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Features -->
             <section class="mb-12 animate-slide-in" data-aos="fade-up">
                 <div class="card">
                     <div class="card-header">
@@ -318,6 +320,7 @@
                 </nav>
             </div>
         </footer>
+
     </div>
 
     <script src="Script_and_css/script.js"></script>
@@ -338,6 +341,7 @@
             once: true  // Animation runs once
         });
     </script>
+
 
 </body>
 </html>

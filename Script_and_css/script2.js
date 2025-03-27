@@ -1,10 +1,9 @@
 
-
 function getLocation() {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(showPosition, showError, {
-            enableHighAccuracy: false,  // Change to false for faster response
-            timeout: 10000,             // Increase timeout to 10 sec
+            enableHighAccuracy: true,  // Change to false for faster response
+            timeout: 30000,             // Increase timeout to 10 sec
             maximumAge: 0               // Don't use cached location
         });
     } else {

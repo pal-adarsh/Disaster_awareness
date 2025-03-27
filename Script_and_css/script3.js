@@ -46,3 +46,4 @@ document.addEventListener("DOMContentLoaded", () => {
             locationElement.innerText = "Geolocation not supported";
         }
     });
+    
