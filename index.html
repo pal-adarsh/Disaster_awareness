@@ -17,15 +17,18 @@
     <div class="flex-col min-h-screen mainin" >
         <header class="bg-primary text-primary-foreground" data-aos="fade-up">
             <div class="container">
-                <h1>DisasterAware</h1>
-                <nav>
+                <h1>🌍 DisasterAware</h1>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span id="menu-icon">☰</span>
+                </button>
+                <nav id="main-nav">
                     <ul>
-                        <li><a href="#weather">Weather</a></li>
-                        <li><a href="#alerts">Alerts</a></li>
-                        <li><a href="#emergency">Emergency</a></li>
-                        <li><a href="#preparedness">Preparedness</a></li>
-                        <li><a href="#location-sharing">Location</a></li>
-                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#weather">🌤️ Weather</a></li>
+                        <li><a href="#alerts">🚨 Alerts</a></li>
+                        <li><a href="#emergency">📞 Emergency</a></li>
+                        <li><a href="#preparedness">🎒 Preparedness</a></li>
+                        <li><a href="#location-sharing">📍 Location</a></li>
+                        <li><a href="#resources">📚 Resources</a></li>
                     </ul>
                 </nav>
             </div>
@@ -33,8 +36,8 @@
 
         <main class="flex-grow container">
             <section class="hero text-center mb-12 top">
-                <h2 class="animate-fade-in">Stay Informed, Stay Safe</h2>
-                <p class="animate-fade-in">Get real-time updates on natural disasters and learn how to prepare for emergencies.</p>
+                <h2 class="animate-fade-in">🌍 Stay Informed, Stay Safe 🛡️</h2>
+                <p class="animate-fade-in">Get real-time updates on natural disasters and learn how to prepare for emergencies. Your safety is our priority.</p>
             </section>
 
             <!-- <section id="weather" class="mb-12 animate-slide-in">
@@ -339,6 +342,41 @@
             duration: 1000,  // Animation duration in ms
             easing: 'ease-in-out',  // Smooth transition
             once: true  // Animation runs once
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const mainNav = document.getElementById('main-nav');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            menuIcon.textContent = mainNav.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = mainNav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                menuIcon.textContent = '☰';
+            });
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
         });
     </script>
 

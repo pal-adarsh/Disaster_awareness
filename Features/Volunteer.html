@@ -3,49 +3,386 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volunteer Sign-Up</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Volunteer Sign-Up - DisasterAware</title>
     <style>
-        body {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            animation: fadeIn 1.5s ease-in-out;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-button {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 550px;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-section p {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .benefits {
+            background: linear-gradient(135deg, rgba(103, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(103, 126, 234, 0.2);
+        }
+
+        .benefits h3 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits li {
+            color: #475569;
+            padding: 0.5rem 0;
+            padding-left: 1.75rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input,
+        textarea {
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(103, 126, 234, 0.1);
+        }
+
+        input:hover,
+        textarea:hover {
+            border-color: #cbd5e1;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(103, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button[type="submit"]:hover::before {
+            left: 100%;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(103, 126, 234, 0.4);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .success-message {
+            display: none;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+            border: 2px solid #10b981;
+            border-radius: 10px;
+            color: #065f46;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .error-message {
+            display: none;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+            border: 2px solid #ef4444;
+            border-radius: 10px;
+            color: #991b1b;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .signup-container {
+                padding: 2rem 1.5rem;
+                border-radius: 15px;
+            }
+
+            .back-button {
+                position: static;
+                margin-bottom: 1rem;
+                width: fit-content;
+            }
+
+            .header-section h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .signup-container {
+                padding: 1.5rem 1rem;
+            }
+
+            .header-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .benefits {
+                padding: 1rem;
+            }
+
+            input,
+            textarea,
+            button[type="submit"] {
+                font-size: 0.95rem;
+            }
         }
     </style>
 </head>
-<body class="flex items-center justify-center min-h-screen">
-    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md transform transition duration-500 hover:scale-105">
-        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Volunteer Sign-Up</h2>
-        <form id="volunteer-form" action="https://formspree.io/f/xwplqjjz" method="POST" class="space-y-4">
-            <label class="block">
-                <span class="text-gray-700">Your Name:</span>
-                <input type="text" name="name" required class="mt-1 block w-full p-2 border rounded-md focus:ring focus:ring-indigo-300">
-            </label>
-            <label class="block">
-                <span class="text-gray-700">Your Email:</span>
-                <input type="email" name="email" required class="mt-1 block w-full p-2 border rounded-md focus:ring focus:ring-indigo-300">
-            </label>
-            <label class="block">
-                <span class="text-gray-700">Phone Number:</span>
-                <input type="tel" name="phone" required class="mt-1 block w-full p-2 border rounded-md focus:ring focus:ring-indigo-300">
-            </label>
-            <label class="block">
-                <span class="text-gray-700">Your Message:</span>
-                <textarea name="message" class="mt-1 block w-full p-2 border rounded-md focus:ring focus:ring-indigo-300"></textarea>
-            </label>
-            <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md transition duration-300 hover:bg-indigo-800">Sign Up</button>
+<body>
+    <a href="../index.html" class="back-button">← Back to Home</a>
+    
+    <div class="signup-container">
+        <div class="header-section">
+            <h2>🤝 Volunteer Sign-Up</h2>
+            <p>Join our disaster relief team and make a real difference in affected communities</p>
+        </div>
+
+        <div class="benefits">
+            <h3>Why Volunteer With Us?</h3>
+            <ul>
+                <li>Make a meaningful impact in disaster-affected areas</li>
+                <li>Gain valuable experience and training</li>
+                <li>Connect with like-minded individuals</li>
+                <li>Flexible volunteer opportunities</li>
+            </ul>
+        </div>
+
+        <form id="volunteer-form" action="https://formspree.io/f/xwplqjjz" method="POST">
+            <div class="form-group">
+                <label for="name">👤 Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">📧 Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">📱 Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 000-0000">
+            </div>
+
+            <div class="form-group">
+                <label for="message">💬 Tell us why you want to volunteer</label>
+                <textarea id="message" name="message" placeholder="Share your motivation, skills, or any questions..."></textarea>
+            </div>
+
+            <button type="submit">Submit Application</button>
         </form>
+
+        <div class="success-message" id="success-message">
+            ✓ Thank you! Your application has been submitted successfully.
+        </div>
+
+        <div class="error-message" id="error-message">
+            ✗ Something went wrong. Please try again.
+        </div>
     </div>
 
     <script>
         document.getElementById("volunteer-form").addEventListener("submit", function(event) {
-            event.preventDefault(); // Prevent default submission
+            event.preventDefault();
 
             const form = this;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
             const formData = new FormData(form);
+
+            // Disable submit button
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
 
             fetch(form.action, {
                 method: form.method,
@@ -56,15 +393,23 @@
             })
             .then(response => {
                 if (response.ok) {
-                    alert("Form submitted successfully! Redirecting to home page...");
-                    window.location.href = "../index.html"; // Change to your actual home page
+                    successMessage.style.display = 'block';
+                    form.reset();
+                    
+                    setTimeout(() => {
+                        window.location.href = "../index.html";
+                    }, 2000);
                 } else {
-                    alert("Something went wrong. Please try again.");
+                    throw new Error('Form submission failed');
                 }
             })
             .catch(error => {
                 console.error("Form submission error:", error);
-                alert("Error submitting form. Please check your internet connection.");
+                errorMessage.style.display = 'block';
+            })
+            .finally(() => {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit Application';
             });
         });
     </script>
