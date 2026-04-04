@@ -15,17 +15,19 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             padding: 1rem;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         body::before {
             content: '';
-            position: absolute;
+            position: fixed;
             top: -50%;
             left: -50%;
             width: 200%;
@@ -53,9 +55,7 @@
         }
 
         .back-button {
-            position: absolute;
-            top: 1.5rem;
-            left: 1.5rem;
+            position: static;
             background: rgba(255, 255, 255, 0.2);
             color: white;
             border: none;
@@ -70,6 +70,7 @@
             transition: all 0.3s ease;
             font-size: 0.95rem;
             backdrop-filter: blur(10px);
+            margin: 1rem 0;
             z-index: 10;
         }
 
@@ -86,6 +87,7 @@
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             width: 100%;
             max-width: 550px;
+            margin: 1rem 0;
             animation: fadeIn 0.8s ease-out;
             position: relative;
             z-index: 1;
@@ -278,12 +280,6 @@
                 border-radius: 15px;
             }
 
-            .back-button {
-                position: static;
-                margin-bottom: 1rem;
-                width: fit-content;
-            }
-
             .header-section h2 {
                 font-size: 1.75rem;
             }
@@ -315,8 +311,6 @@
     </style>
 </head>
 <body>
-    <a href="../index.html" class="back-button">← Back to Home</a>
-    
     <div class="signup-container">
         <div class="header-section">
             <h2>🤝 Volunteer Sign-Up</h2>
@@ -365,6 +359,8 @@
             ✗ Something went wrong. Please try again.
         </div>
     </div>
+
+    <a href="../index.html" class="back-button">← Back to Home</a>
 
     <script>
         document.getElementById("volunteer-form").addEventListener("submit", function(event) {

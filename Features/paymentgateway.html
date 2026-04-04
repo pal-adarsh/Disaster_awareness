@@ -15,17 +15,19 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             padding: 1rem;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         body::before {
             content: '';
-            position: absolute;
+            position: fixed;
             top: -50%;
             left: -50%;
             width: 200%;
@@ -70,15 +72,14 @@
             text-align: center;
             width: 100%;
             max-width: 500px;
+            margin: 1rem 0;
             animation: fadeIn 0.8s ease-out;
             position: relative;
             z-index: 1;
         }
 
         .back-button {
-            position: absolute;
-            top: 1.5rem;
-            left: 1.5rem;
+            position: static;
             background: rgba(103, 126, 234, 0.2);
             color: #667eea;
             border: none;
@@ -92,6 +93,7 @@
             gap: 0.5rem;
             transition: all 0.3s ease;
             font-size: 0.95rem;
+            margin: 1rem 0;
         }
 
         .back-button:hover {
@@ -271,12 +273,6 @@
                 border-radius: 15px;
             }
 
-            .back-button {
-                position: static;
-                margin-bottom: 1rem;
-                width: 100%;
-            }
-
             .payment-container h1 {
                 font-size: 1.75rem;
             }
@@ -306,8 +302,6 @@
     </style>
 </head>
 <body>
-    <a href="../index.html" class="back-button">← Back to Home</a>
-    
     <div class="payment-container">
         <h1>💝 Support Our Cause</h1>
         <p class="subtitle">Help us save lives during disasters</p>
@@ -350,5 +344,7 @@
             </div>
         </div>
     </div>
+
+    <a href="../index.html" class="back-button">← Back to Home</a>
 </body>
 </html>
