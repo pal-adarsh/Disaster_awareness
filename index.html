@@ -2,384 +2,452 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="DisasterAware - Live weather monitoring, critical alerts, emergency helplines, GPS location sharing, and household preparedness.">
     <title>DisasterAware - Stay Informed, Stay Safe</title>
     <link rel="stylesheet" href="Script_and_css/styles.css">
-    <link rel="stylesheet" href="Script_and_css/style2.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-    <!-- AOS CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-    <div class="flex-col min-h-screen mainin" >
-        <header class="bg-primary text-primary-foreground" data-aos="fade-up">
-            <div class="container">
-                <h1>🌍 DisasterAware</h1>
-                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
-                    <span id="menu-icon">☰</span>
-                </button>
-                <nav id="main-nav">
-                    <ul>
-                        <li><a href="#weather">🌤️ Weather</a></li>
-                        <li><a href="#alerts">🚨 Alerts</a></li>
-                        <li><a href="#emergency">📞 Emergency</a></li>
-                        <li><a href="#preparedness">🎒 Preparedness</a></li>
-                        <li><a href="#location-sharing">📍 Location</a></li>
-                        <li><a href="#resources">📚 Resources</a></li>
+    <div class="app-shell">
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="#" class="brand">
+                    <span class="brand-mark" aria-hidden="true">DA</span>
+                    <span>DisasterAware</span>
+                </a>
+
+                <div id="nav-scrim" class="nav-scrim" aria-hidden="true"></div>
+                <nav id="main-nav" class="main-nav" aria-label="Primary Navigation">
+                    <div class="drawer-header">
+                        <span>Navigation</span>
+                        <button id="drawer-close" class="icon-btn" type="button" aria-label="Close menu">✕</button>
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="#weather" data-i18n="nav_weather">Weather</a></li>
+                        <li><a href="#alerts" data-i18n="nav_alerts">Alerts</a></li>
+                        <li><a href="#emergency" data-i18n="nav_emergency">Emergency</a></li>
+                        <li><a href="#location-sharing" data-i18n="nav_location">Location</a></li>
+                        <li><a href="#guides" data-i18n="nav_guides">Guides</a></li>
+                        <li><a href="#preparedness" data-i18n="nav_preparedness">Preparedness</a></li>
+                        <li><a href="#resources" data-i18n="nav_resources">Resources</a></li>
                     </ul>
                 </nav>
+
+                <div class="header-actions">
+                    <select id="lang-select" class="lang-select" aria-label="Select language">
+                        <option value="en">EN</option>
+                        <option value="hi">हिं</option>
+                        <option value="mr">मर</option>
+                    </select>
+                    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+                    <a href="#emergency" class="sos-pill" aria-label="Jump to Emergency Helplines">SOS</a>
+                    <button class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+                </div>
             </div>
         </header>
 
-        <main class="flex-grow container">
-            <section class="hero text-center mb-12 top">
-                <h2 class="animate-fade-in">🌍 Stay Informed, Stay Safe 🛡️</h2>
-                <p class="animate-fade-in">Get real-time updates on natural disasters and learn how to prepare for emergencies. Your safety is our priority.</p>
+        <main class="container main-content">
+            <!-- Hero with Canvas 2D Radar + Spotlight + Grain -->
+            <section class="hero">
+                <canvas id="hero-radar-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+                <div class="hero-spotlight" aria-hidden="true"></div>
+                <div class="hero-grain" aria-hidden="true"></div>
+
+                <div class="hero-content">
+                    <div class="hero-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="hero_status">Live civic safety &amp; emergency dispatch</span>
+                    </div>
+                    <h1 data-i18n="hero_title">Stay informed and ready before an emergency strikes</h1>
+                    <p data-i18n="hero_desc">Check local weather advisories, filter active alerts, share your GPS coordinates with family, and reach emergency services in one tap.</p>
+                    <div class="hero-cta-row">
+                        <a href="#location-sharing" class="btn btn-white" data-i18n="hero_cta_location">Share live location</a>
+                        <a href="#emergency" class="btn btn-glass" data-i18n="hero_cta_helplines">Emergency helplines</a>
+                        <a href="#guides" class="btn btn-glass" data-i18n="hero_cta_guides">Quick-action guides</a>
+                    </div>
+                </div>
             </section>
 
-            <!-- <section id="weather" class="mb-12 animate-slide-in">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Current Weather</h1>
-                        <p>Stay updated with local weather conditions</p>
+            <!-- Live Weather -->
+            <section id="weather" class="card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" data-i18n="weather_title">Live weather monitor</h2>
+                        <p class="section-subtitle">Current conditions for <strong id="location">Mumbai, IN</strong></p>
                     </div>
-                    <div class="card-content">
-                        <div class="flex justify-around items-center">
-                            <div class="flex items-center">
-                                <i data-lucide="thermometer"></i>
-                                <span id="temperature">Loading...</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i data-lucide="wind"></i>
-                                <span id="wind-speed">Loading...</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i data-lucide="droplets"></i>
-                                <span id="humidity">Loading...</span>
-                            </div>
+                    <div class="weather-toolbar">
+                        <select id="city-select" class="city-select" aria-label="Select city">
+                            <option value="mumbai">Mumbai, IN</option>
+                            <option value="delhi">New Delhi, IN</option>
+                            <option value="bengaluru">Bengaluru, IN</option>
+                            <option value="london">London, UK</option>
+                            <option value="newyork">New York, US</option>
+                        </select>
+                        <button id="gps-weather-btn" class="btn btn-outline btn-sm" type="button" data-i18n="weather_use_gps">Use my location</button>
+                    </div>
+                </div>
+
+                <div class="weather-grid">
+                    <div class="metric-box">
+                        <span class="metric-label" data-i18n="weather_condition">Condition</span>
+                        <span class="metric-value" id="weather-condition">Loading...</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label" data-i18n="weather_temp">Temperature</span>
+                        <span class="metric-value" id="temperature">--°C</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label" data-i18n="weather_wind">Wind speed</span>
+                        <span class="metric-value" id="wind-speed">-- km/h</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label" data-i18n="weather_humidity">Humidity</span>
+                        <span class="metric-value" id="humidity">--%</span>
+                    </div>
+                </div>
+
+                <div id="weather-risk" class="weather-risk-banner">
+                    Checking local weather advisory status...
+                </div>
+            </section>
+
+            <!-- Critical Alerts -->
+            <section id="alerts" class="card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" data-i18n="alerts_title">Critical alerts</h2>
+                        <p class="section-subtitle" data-i18n="alerts_sub">Filter active advisories by severity</p>
+                    </div>
+                    <div class="filter-pills" role="group" aria-label="Filter alerts by severity">
+                        <button class="pill-btn active" data-filter="all" aria-pressed="true" type="button" data-i18n="filter_all">All</button>
+                        <button class="pill-btn" data-filter="danger" aria-pressed="false" type="button" data-i18n="filter_critical">Critical</button>
+                        <button class="pill-btn" data-filter="warning" aria-pressed="false" type="button" data-i18n="filter_warning">Warning</button>
+                        <button class="pill-btn" data-filter="info" aria-pressed="false" type="button" data-i18n="filter_advisory">Advisory</button>
+                    </div>
+                </div>
+
+                <div class="alerts-list">
+                    <div class="alert-item" data-severity="danger">
+                        <div>
+                            <p class="alert-title">Flash flood warning in low-lying zones</p>
+                            <p>Heavy rainfall is causing rapid waterlogging. Avoid underpasses and move to higher ground.</p>
+                            <p class="alert-meta">Critical severity</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-item" data-severity="danger">
+                        <div>
+                            <p class="alert-title">Rescue dispatch near River Road and 5th Street</p>
+                            <p>Boat rescue teams are operating in the area. Keep access lanes clear for emergency vehicles.</p>
+                            <p class="alert-meta">Critical severity</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-item warning" data-severity="warning">
+                        <div>
+                            <p class="alert-title">Heavy rainfall expected over the next 12 hours</p>
+                            <p>Keep mobile devices charged and place emergency kits in an accessible spot.</p>
+                            <p class="alert-meta">Warning</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-item info" data-severity="info">
+                        <div>
+                            <p class="alert-title">High wind gusts forecast tonight</p>
+                            <p>Secure loose outdoor items, balcony planters, and temporary signage before evening.</p>
+                            <p class="alert-meta">Advisory</p>
                         </div>
                     </div>
                 </div>
-            </section> -->
-            <!-- Weather Section -->
-            <section class="mb-12 animate-slide-in" data-aos="fade-up">
-                <div class="weather-container card">
-                    <h2>Live Weather</h2>
-                    <p><strong>Location:</strong> <span id="location">Detecting...</span></p>
-                    <img id="weather-icon" src="" alt="Weather Icon">
-                    <p><strong>Temperature:</strong> <span id="temperature">--°C</span></p>
-                    <p><strong>Wind Speed:</strong> <span id="wind-speed">-- km/h</span></p>
-                    <p><strong>Humidity:</strong> <span id="humidity">--%</span></p>
+
+                <div class="notify-bar">
+                    <button id="enable-notifications" class="btn btn-primary" type="button" data-i18n="alerts_enable">Enable alert updates</button>
+                    <form id="email-form" class="email-form hidden" novalidate>
+                        <input type="email" id="email-input" class="text-input" placeholder="Enter your email for alerts" aria-label="Email address" required>
+                        <button type="submit" class="btn btn-outline">Subscribe</button>
+                    </form>
                 </div>
             </section>
 
-
-            <!-- Alerts and notifications -->
-            <section id="alerts">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Critical Alerts</h1>
-                        <a href="#" class="view-all">View All ➡️</a>
+            <!-- Emergency Contacts -->
+            <section id="emergency" class="card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" data-i18n="emergency_title">Emergency helplines</h2>
+                        <p class="section-subtitle" data-i18n="emergency_sub">Direct-dial numbers for immediate assistance</p>
                     </div>
-            
-                    <div class="card-content">
-                        <!-- Alert 1 -->
-                        <div class="alert alert-danger">
-                            <span class="icon">⚠️</span>
+                </div>
+
+                <div class="emergency-grid">
+                    <a href="tel:100" class="emergency-card">
+                        <div class="emergency-info">
+                            <span class="emergency-icon bg-police" aria-hidden="true">100</span>
                             <div>
-                                <p class="alert-title">Flash Flood Warning</p>
-                                <p>Heavy rainfall causing rapid flooding in low-lying areas. Seek higher ground immediately.</p>
+                                <div class="emergency-name" data-i18n="svc_police">Police</div>
+                                <div class="emergency-number">Dial 100</div>
                             </div>
                         </div>
-            
-                        <!-- Alert 2 -->
-                        <div class="alert alert-danger">
-                            <span class="icon">⚠️</span>
+                        <span class="call-badge" data-i18n="call_label">Call</span>
+                    </a>
+
+                    <a href="tel:102" class="emergency-card">
+                        <div class="emergency-info">
+                            <span class="emergency-icon bg-ambulance" aria-hidden="true">102</span>
                             <div>
-                                <p class="alert-title">Family Trapped</p>
-                                <p>Family of 4 trapped on roof near River Road and 5th Street. Need boat rescue.</p>
+                                <div class="emergency-name" data-i18n="svc_ambulance">Ambulance</div>
+                                <div class="emergency-number">Dial 102</div>
                             </div>
                         </div>
-            
-                        <!-- Alert 3 -->
-                        <div class="alert alert-warning">
-                            <span class="icon">⚠️</span>
+                        <span class="call-badge" data-i18n="call_label">Call</span>
+                    </a>
+
+                    <a href="tel:101" class="emergency-card">
+                        <div class="emergency-info">
+                            <span class="emergency-icon bg-fire" aria-hidden="true">101</span>
                             <div>
-                                <p class="alert-title">Flash Flood Warning</p>
-                                <p>Heavy rainfall expected to continue for next 12 hours. Potential for flash flooding in low-lying areas.</p>
+                                <div class="emergency-name" data-i18n="svc_fire">Fire Brigade</div>
+                                <div class="emergency-number">Dial 101</div>
                             </div>
                         </div>
-                    </div>
-            
-                    <div class="actions">
-                        <button id="enable-notifications" class="btn">Enable Notifications</button>
-                    </div>
-            
-                    <div id="email-section" class="hidden">
-                        <label for="email-input">Email:</label>
-                        <input type="email" id="email-input" placeholder="Enter your email..." required>
-                        <button id="submit-email" class="btn">Submit</button>
-                        <p id="error-message" style="color: red; display: none;">Please enter a valid email.</p>
-                    </div>
-                    
-                    <br>
+                        <span class="call-badge" data-i18n="call_label">Call</span>
+                    </a>
+
+                    <a href="tel:1091" class="emergency-card">
+                        <div class="emergency-info">
+                            <span class="emergency-icon bg-women" aria-hidden="true">1091</span>
+                            <div>
+                                <div class="emergency-name" data-i18n="svc_women">Women's Helpline</div>
+                                <div class="emergency-number">Dial 1091</div>
+                            </div>
+                        </div>
+                        <span class="call-badge" data-i18n="call_label">Call</span>
+                    </a>
+
+                    <a href="tel:108" class="emergency-card">
+                        <div class="emergency-info">
+                            <span class="emergency-icon bg-disaster" aria-hidden="true">108</span>
+                            <div>
+                                <div class="emergency-name" data-i18n="svc_disaster">Disaster Management</div>
+                                <div class="emergency-number">Dial 108</div>
+                            </div>
+                        </div>
+                        <span class="call-badge" data-i18n="call_label">Call</span>
+                    </a>
+
+                    <a href="tel:1930" class="emergency-card">
+                        <div class="emergency-info">
+                            <span class="emergency-icon bg-cyber" aria-hidden="true">1930</span>
+                            <div>
+                                <div class="emergency-name" data-i18n="svc_cyber">Cyber Crime Helpline</div>
+                                <div class="emergency-number">Dial 1930</div>
+                            </div>
+                        </div>
+                        <span class="call-badge" data-i18n="call_label">Call</span>
+                    </a>
                 </div>
             </section>
-            <br><br>
-            
-            <!-- Emergency contact -->
-            <section id="emergency" class="mb-12 animate-slide-in" data-aos="fade-up">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Emergency Contacts</h1>
-                        <p>Quick access to emergency services</p>
-                    </div>
-                    <div class="card-content">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <a href="tel:100">
-                                <button class="btn btn-police">
-                                    <i data-lucide="phone"></i>
-                                    Call Police
-                                </button>
-                            </a>
-
-                            <a href="tel:102">
-                                <button class="btn btn-tertiary">
-                                    <i data-lucide="phone"></i>
-                                    Ambulance
-                                </button>
-                            </a>
-
-                            <a href="tel:101">
-                                <button class="btn btn-secondary">
-                                    <i data-lucide="phone"></i>
-                                    Call Fire Brigade
-                                </button>
-                            </a>
-
-                            
-                            <a href="tel:1091">
-                                <button class="btn btn-women">
-                                    <i data-lucide="phone"></i>
-                                    Call Women’s Helpline
-                                </button>
-                            </a>
-
-                            <a href="tel:108">
-                                <button class="btn btn-destructive">
-                                    <i data-lucide="phone"></i>
-                                    Call Disaster Management
-                                </button>
-                            </a>
-
-                            <a href="tel:1930">
-                                <button class="btn btn-primary">
-                                    <i data-lucide="phone"></i>
-                                    Call Cyber Crime Reporting
-                                </button>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
 
             <!-- Location Sharing -->
-            <section id="location-sharing" class="mb-12 animate-slide-in" data-aos="fade-up">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Share Your Location</h1>
-                        <p>Let your family know you're safe</p>
-                    </div>
+            <section id="location-sharing" class="card">
+                <div class="section-header">
                     <div>
-                        <!-- <h2>Get My Location</h2> -->
-                        <button onclick="getLocation()">Get My Current Location</button>
-                        <div id="location-info"></div>
-                        <div id="map"></div>
-                        <div id="share-section" style="display: none;">
-                            <h3>Share Location</h3>
-                            <input type="text" id="share-link" readonly style="width: 100%;" />
-                            <br><br>
-                            <button onclick="copyLink()">Copy Link</button>
-                            <button onclick="shareOnWhatsApp()">Share on WhatsApp</button>
-                            <button onclick="shareOnEmail()">Share via Email</button>
-                            <br>
-                        </div>
-                        <br>
+                        <h2 class="section-title" data-i18n="location_title">Share your live location</h2>
+                        <p class="section-subtitle" data-i18n="location_sub">Pin your GPS coordinates on the map and notify trusted contacts</p>
+                    </div>
+                </div>
+
+                <div class="location-controls">
+                    <button id="get-location-btn" class="btn btn-primary" type="button" data-i18n="btn_get_location">Get my location</button>
+                    <span id="location-info" class="location-status">Select "Get my location" to detect your coordinates.</span>
+                </div>
+
+                <div id="map" role="region" aria-label="Interactive location map"></div>
+
+                <div id="share-section" class="share-panel">
+                    <label for="share-link" class="metric-label">Shareable map link</label>
+                    <input type="text" id="share-link" class="text-input" readonly>
+                    <div class="share-actions">
+                        <button id="copy-link-btn" class="btn btn-outline btn-sm" type="button">Copy link</button>
+                        <button id="whatsapp-share-btn" class="btn btn-primary btn-sm" type="button">Share on WhatsApp</button>
+                        <button id="email-share-btn" class="btn btn-outline btn-sm" type="button">Share via email</button>
+                    </div>
+                </div>
+
+                <!-- One-Tap "I'm Safe" & SOS Family Broadcast -->
+                <div class="broadcast-box">
+                    <div class="broadcast-header">
+                        <h3 data-i18n="broadcast_title">One-tap family safety broadcast</h3>
+                        <p data-i18n="broadcast_sub">Save up to 3 trusted contacts to send an instant status message</p>
+                    </div>
+
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <input type="text" id="contact-name" class="text-input" placeholder="Contact name (e.g. Mom)" aria-label="Contact name" maxlength="30" required>
+                        <input type="tel" id="contact-phone" class="text-input" placeholder="Phone with country code (e.g. +919876543210)" aria-label="Contact phone" maxlength="20" required>
+                        <button type="submit" class="btn btn-outline btn-sm" data-i18n="btn_add_contact">Add contact</button>
+                    </form>
+
+                    <div id="contact-chips" class="contact-chips" aria-live="polite"></div>
+
+                    <div class="broadcast-actions">
+                        <button id="btn-im-safe" class="btn btn-safe" type="button" data-i18n="btn_im_safe">I'm Safe</button>
+                        <button id="btn-send-sos" class="btn btn-sos" type="button" data-i18n="btn_send_sos">Send SOS</button>
+                        <button id="btn-copy-broadcast" class="btn btn-outline" type="button" data-i18n="btn_copy_msg">Copy message</button>
                     </div>
                 </div>
             </section>
 
-            <!-- Volunteer and Donation -->
-            <section data-aos="fade-up">
-                <div class="feature-card-container">
-                    <!-- Volunteer Sign-Up Portal -->
-                    <div class="feature-card feature-volunteer">
-                      <h2>Volunteer Sign-Up</h2>
-                      <p>Join our disaster relief team and contribute to making a positive impact in your community. Your help can save lives and support those affected by natural disasters!</p>
-                      <ul>
-                        <li>Flexible volunteer opportunities</li>
-                        <li>Training and support provided</li>
-                        <li>Opportunities to make a real difference</li>
-                      </ul>
-                      <a href="Features/Volunteer.html"><button class="feature-btn">Sign Up to Volunteer</button></a>
-                    </div>
-                  
-                    <!-- Donation Portal -->
-                    <div class="feature-card feature-donation">
-                      <h2>Donation Portal</h2>
-                      <p>Your generosity can help provide vital relief to disaster-stricken communities. Donate to trusted organizations and help us deliver life-saving support to those in need.</p>
-                      <ul>
-                        <li>Support food, shelter, and medical aid</li>
-                        <li>Contribute to rebuilding efforts</li>
-                        <li>Donate securely via our portal</li>
-                      </ul>
-
-                      <!-- <a href="upi://pay?pa=7710876602@ybl&pn=Adarsh+Pal&cu=INR&tn=Payment+for+services" target="_blank">
-                        Pay Now
-                      </a> -->
-                
-                      <a href="Features/paymentgateway.html"><button class="feature-btn">Donate Now</button></a>
-                    </div>
-                  </div>
-            </section>
-            <br>
-
-            <!-- Disaster Preparedness -->
-            <section id="preparedness" class="mb-12 animate-slide-in" data-aos="fade-up">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Disaster Preparedness</h1>
-                        <p>Essential items and information</p>
-                    </div>
-                    <div class="card-content">
+            <!-- Volunteer & Donation Portals -->
+            <section class="portal-grid">
+                <div class="portal-card portal-volunteer">
+                    <div>
+                        <h2>Volunteer sign-up</h2>
+                        <p>Join local disaster relief teams and support emergency response in your neighborhood.</p>
                         <ul>
-                            <li>Create an emergency kit</li>
-                            <li>Know your evacuation routes</li>
-                            <li>Develop a family communication plan</li>
-                            <li>Stay informed about local emergency plans</li>
+                            <li>Flexible local volunteer shifts</li>
+                            <li>Emergency response training included</li>
+                            <li>Direct community support</li>
                         </ul>
                     </div>
-                    <div class="card-footer">
-                        <a href="Preparedness.pdf" id="preparedness-guide" class="text-primary">Download Preparedness Guide</a>
-                    </div>
+                    <a href="Features/Volunteer.html" class="btn btn-white">Sign up to volunteer</a>
                 </div>
-            </section>
 
-             <!-- Additional Resources -->
-             <section id="resources" class="mb-12 animate-slide-in" data-aos="fade-up">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Additional Resources</h1>
-                        <p>Helpful links and information</p>
-                    </div>
-                    <div class="card-content">
+                <div class="portal-card portal-donate">
+                    <div>
+                        <h2>Relief donation portal</h2>
+                        <p>Fund clean water, emergency rations, temporary shelter, and medical supplies.</p>
                         <ul>
-                            <li><a href="https://www.ready.gov/" target="_blank" class="text-primary">FEMA: Ready.gov</a></li>
-                            <li><a href="https://www.weather.gov/" target="_blank" class="text-primary">National Weather Service</a></li>
-                            <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies.html?srsltid=AfmBOorpbZDezLT0FVUCxTt42vGj8nON48c2-df01hnu1-o6pBodL9Ap" target="_blank" class="text-primary">Red Cross Disaster Preparedness</a></li>
-                            <li><a href="https://mumbaisuburban.gov.in/disaster-management/" target="_blank" class="text-primary">Local Emergency Management Office</a></li>
+                            <li>Directed to active relief efforts</li>
+                            <li>Covers food, shelter, and medical aid</li>
+                            <li>Quick UPI and QR contribution</li>
                         </ul>
                     </div>
+                    <a href="Features/paymentgateway.html" class="btn btn-white">Donate now</a>
                 </div>
             </section>
 
-            <!-- Upcoming Features -->
-            <section class="mb-12 animate-slide-in" data-aos="fade-up">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>upcoming Features </h1>
-                        <p>In future we are going to add this things</p>
+            <!-- First-Aid & Disaster Quick-Action Guides -->
+            <section id="guides" class="card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" data-i18n="guides_title">First-aid &amp; disaster quick-action guides</h2>
+                        <p class="section-subtitle" data-i18n="guides_sub">Offline step-by-step instructions for immediate response</p>
                     </div>
-                    <div class="card-content">
-                        <div>Disaster Risk Zones</div>
-                        <div>AI Chatbot Assistance</div>
-                        <div>Share Stories</div>
-                        <div>Video Tutorials</div>
-                        <div>Offline Mode</div>
-                        <div>Push Notifications</div>
-                        <div>Customizable Emergency Kit Checklist</div>
-                        <div>Real-Time Notifications via SMS or Email</div>
+                </div>
 
+                <div class="guide-tabs" role="tablist" aria-label="Disaster and first-aid guides">
+                    <button class="pill-btn active" role="tab" aria-selected="true" data-guide="earthquake" type="button" data-i18n="guide_tab_earthquake">Earthquake</button>
+                    <button class="pill-btn" role="tab" aria-selected="false" data-guide="flood" type="button" data-i18n="guide_tab_flood">Flood</button>
+                    <button class="pill-btn" role="tab" aria-selected="false" data-guide="fire" type="button" data-i18n="guide_tab_fire">Fire</button>
+                    <button class="pill-btn" role="tab" aria-selected="false" data-guide="cyclone" type="button" data-i18n="guide_tab_cyclone">Cyclone</button>
+                    <button class="pill-btn" role="tab" aria-selected="false" data-guide="cpr" type="button" data-i18n="guide_tab_cpr">CPR &amp; First Aid</button>
+                </div>
+
+                <div id="guide-panel" class="guide-panel" role="tabpanel" aria-live="polite"></div>
+            </section>
+
+            <!-- Interactive Preparedness Checklist -->
+            <section id="preparedness" class="card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" data-i18n="prep_title">Disaster preparedness checklist</h2>
+                        <p class="section-subtitle" data-i18n="prep_sub">Track household readiness (saved automatically in your browser)</p>
                     </div>
+                    <a href="Preparedness.pdf" download="Preparedness.pdf" class="btn btn-primary btn-sm" data-i18n="prep_download">Download PDF guide</a>
+                </div>
+
+                <div class="progress-wrap">
+                    <div class="progress-top">
+                        <span data-i18n="prep_readiness">Household readiness</span>
+                        <span id="prep-progress-label">0% ready (0 of 6)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="prep-progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="checklist-grid">
+                    <label class="check-item"><input type="checkbox" id="chk-kit"><span>72-hour emergency water and dry food kit</span></label>
+                    <label class="check-item"><input type="checkbox" id="chk-firstaid"><span>First-aid kit and essential prescriptions</span></label>
+                    <label class="check-item"><input type="checkbox" id="chk-power"><span>Charged power bank, flashlight, and spare batteries</span></label>
+                    <label class="check-item"><input type="checkbox" id="chk-docs"><span>Waterproof pouch for IDs and documents</span></label>
+                    <label class="check-item"><input type="checkbox" id="chk-routes"><span>Mapped two local evacuation routes</span></label>
+                    <label class="check-item"><input type="checkbox" id="chk-family"><span>Shared family emergency contact plan</span></label>
+                </div>
+            </section>
+
+            <!-- Additional Resources -->
+            <section id="resources" class="card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" data-i18n="resources_title">Official safety resources</h2>
+                        <p class="section-subtitle" data-i18n="resources_sub">Verified government and humanitarian preparedness portals</p>
+                    </div>
+                </div>
+
+                <div class="resources-grid">
+                    <a href="https://www.ready.gov/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        <span>FEMA: Ready.gov</span><span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        <span>National Weather Service</span><span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies.html" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        <span>Red Cross Preparedness</span><span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://mumbaisuburban.gov.in/disaster-management/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        <span>Local Disaster Management</span><span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Roadmap -->
+            <section class="card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Upcoming capabilities</h2>
+                        <p class="section-subtitle">Planned additions to DisasterAware</p>
+                    </div>
+                </div>
+                <div class="roadmap-tags">
+                    <span class="roadmap-tag">Disaster risk zones</span>
+                    <span class="roadmap-tag">AI safety assistant</span>
+                    <span class="roadmap-tag">Offline PWA support</span>
+                    <span class="roadmap-tag">Video tutorials</span>
+                    <span class="roadmap-tag">SMS alert gateways</span>
+                    <span class="roadmap-tag">Community stories</span>
                 </div>
             </section>
         </main>
 
-        <!-- Footer -->
-        <footer class="bg-muted" data-aos="fade-up">
-            <div class="container text-center">
-                <p>&copy; 2023 DisasterAware. All rights reserved.</p>
-                <nav>
-                    <ul>
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/contact">Contact</a></li>
-                        <li><a href="/privacy">Privacy Policy</a></li>
-                        <li><a href="/terms">Terms of Service</a></li>
-                    </ul>
-                </nav>
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <p>&copy; 2026 DisasterAware. Stay informed, stay safe.</p>
+                <ul class="footer-links">
+                    <li><a href="#weather">Weather</a></li>
+                    <li><a href="#alerts">Alerts</a></li>
+                    <li><a href="#emergency">Emergency</a></li>
+                    <li><a href="Features/Volunteer.html">Volunteer</a></li>
+                    <li><a href="Features/paymentgateway.html">Donate</a></li>
+                    <li><a href="#">Back to top</a></li>
+                </ul>
             </div>
         </footer>
 
+        <!-- Adaptive Mobile Bottom Quick-Action Bar -->
+        <nav class="mobile-bottom-bar" aria-label="Quick Actions">
+            <a href="#weather" class="bottom-tab"><span>🌤️</span><span>Weather</span></a>
+            <a href="#alerts" class="bottom-tab"><span>🚨</span><span>Alerts</span></a>
+            <a href="#location-sharing" class="bottom-tab"><span>📍</span><span>Map</span></a>
+            <a href="#emergency" class="bottom-tab sos"><span>🆘</span><span>SOS</span></a>
+        </nav>
     </div>
 
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <script src="Script_and_css/i18n.js"></script>
+    <script src="Script_and_css/weather.js"></script>
+    <script src="Script_and_css/hero-radar.js"></script>
     <script src="Script_and_css/script.js"></script>
-    <script src="Script_and_css/script2.js"></script>
-    <script src="Script_and_css/script3.js"></script>
-
-    <!-- Replace YOUR_API_KEY with your actual Google Maps API key -->
-    <script async defer
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDVqecZCOKRgX_WbfwRu04FxR9QTZX-Xgg">
-    </script>
-
-    <!-- AOS JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 1000,  // Animation duration in ms
-            easing: 'ease-in-out',  // Smooth transition
-            once: true  // Animation runs once
-        });
-
-        // Mobile Menu Toggle
-        const menuToggle = document.getElementById('mobile-menu-toggle');
-        const mainNav = document.getElementById('main-nav');
-        const menuIcon = document.getElementById('menu-icon');
-
-        menuToggle.addEventListener('click', () => {
-            mainNav.classList.toggle('active');
-            menuIcon.textContent = mainNav.classList.contains('active') ? '✕' : '☰';
-        });
-
-        // Close menu when clicking on a link
-        const navLinks = mainNav.querySelectorAll('a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mainNav.classList.remove('active');
-                menuIcon.textContent = '☰';
-            });
-        });
-
-        // Header scroll effect
-        let lastScroll = 0;
-        const header = document.querySelector('header');
-        
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-            
-            lastScroll = currentScroll;
-        });
-    </script>
-
-
 </body>
 </html>
